@@ -24,32 +24,115 @@
       <section class="block">
         <h2>概览</h2>
         <dl class="meta">
-          <div><dt>时间</dt><dd>2026</dd></div>
-          <div><dt>课程</dt><dd>传播数据分析</dd></div>
-          <div><dt>我的角色</dt><dd>数据清洗 / 分析 / 报告</dd></div>
-          <div><dt>核心样本</dt><dd>308 条玩家二创</dd></div>
+          <div><dt>研究对象</dt><dd>B 站《明日方舟》周年玩家二创</dd></div>
+          <div><dt>时间</dt><dd>2026 · 课程大作业</dd></div>
+          <div><dt>团队</dt><dd>雷璐瑶、王宗泽、叶吴承</dd></div>
+          <div><dt>核心样本</dt><dd>308 条高相关二创</dd></div>
         </dl>
-        <p style="margin-top: 18px">《明日方舟》传播数据分析 · 三人团队 · 课程大作业 · 指导教师 董庆兴</p>
+        <p style="margin-top: 18px">指导教师 董庆兴 ｜ 传播数据分析 ｜ 工具：Jupyter Notebook、Pandas、Matplotlib、Seaborn、Statsmodels</p>
       </section>
 
       <section class="block">
-        <h2>想回答的问题</h2>
-        <p>周年庆并不是某一天的活动，而是一个持续传播的周期：直播预告、周年直播、活动开启、限定角色与联动信息发布，再到玩家体验与后续讨论。官方在这个过程中提供议题和素材，玩家再通过混剪、手书、攻略、抽卡分析和整活视频进行二次创作。</p>
-        <p>所以只看官方 PV 的播放量，并不能说明周年活动的传播效果。研究要问的是：活动周期会不会改变玩家二创的发布节奏，不同阶段的流量与互动表现是否不同，这些差异在控制内容类型之后是否仍然存在。</p>
+        <h2>摘要</h2>
+        <p>本研究要回答的是：周年活动周期会不会影响《明日方舟》玩家二创的发布和传播。按课程「分析需求—收集数据—处理数据—分析数据—展示数据—撰写报告」的路径，对三份 B 站搜索结果进行整理：最初 23,793 条记录，清洗后 436 条，再按标题是否明确包含「明日方舟 / 方舟」筛选，得到 308 条核心玩家二创样本；作者为「明日方舟」的 6 条官方视频单列为官方触发内容，不计入玩家二创成果。</p>
+        <p>结果显示，周年活动确实会改变玩家二创的发布节奏：周年直播日单位时间投稿密度最高，直播后预热阶段的播放表现最突出。控制视频类型、周末效应、周年关键词与积累时长后，活动窗口整体播放量估计提高 43.2%（p = 0.078，弱正向证据）；直播后预热阶段相对非活动期估计提高 180.3%，统计证据更明显。这说明周年直播更像一个信息触发点，玩家在随后几天围绕联动、角色与争议话题进行解释和再创作。</p>
       </section>
 
       <section class="block">
-        <h2>数据与结论</h2>
+        <h2>研究问题</h2>
+        <table class="data-table">
+          <thead><tr><th>问题</th><th>解释变量</th><th>结果指标</th><th>现实含义</th></tr></thead>
+          <tbody>
+            <tr><td>RQ1</td><td>活动阶段、距 T0 天数</td><td>视频数、阶段日均密度</td><td>何时出现内容供给</td></tr>
+            <tr><td>RQ2</td><td>活动阶段</td><td>播放 / 弹幕中位数、互动率</td><td>哪些阶段更易扩散</td></tr>
+            <tr><td>RQ3</td><td>活动阶段 + 控制变量</td><td>log(播放量 + 1)</td><td>排除部分内容结构差异</td></tr>
+            <tr><td>RQ4</td><td>代表作品</td><td>播放、评论、点赞、类型</td><td>活动成果如何落到作品</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block">
+        <h2>数据与清洗</h2>
+        <p>数据分三类：三份 B 站关键词搜索结果（标题、作者、发布时间、播放量、弹幕量）；公开视频详情补充表（评论、点赞、投币、收藏、分享、时长）；2022—2026 年《明日方舟》周年活动日历，用来判断每条视频处于哪个活动阶段。</p>
+        <p>清洗时先保留具有有效发布时间和播放量的记录，按「标题 + 作者」去重，删除广告跳转链接，得到 436 条清洗样本；再区分官方内容与玩家二创，采用更严格的相关性规则，得到 308 条核心样本。被排除的 122 条记录保存在扩展表中，未删除，后续可人工标注补充。</p>
+        <figure class="chart"><img src="../assets/img/charts/funnel.png" alt="数据清洗漏斗：从 23,793 条原始抓取到 308 条有效样本" loading="lazy" /><figcaption>数据清洗漏斗：从 23,793 条原始抓取到 308 条有效样本</figcaption></figure>
+        <p>308 条核心样本的年份分布并不均匀，2026 年最多，达到 136 条。这张图反映的是清洗筛选后的样本结构，不能直接等同于 B 站上《明日方舟》二创的真实年度数量；它的作用是提醒后续结论更适合解释近期样本中的传播现象。</p>
+        <figure class="chart"><img src="../assets/img/charts/years.png" alt="玩家二创样本的年份分布" loading="lazy" /><figcaption>玩家二创样本的年份分布</figcaption></figure>
+      </section>
+
+      <section class="block">
+        <h2>投稿节奏</h2>
+        <p>以活动正式开启日为 T0，玩家二创在 T-5、T0 和 T+17 附近形成几个明显峰值。T-5 接近直播后预热阶段，说明官方直播释放的信息能较快转化为玩家的解读和预测；T0 反映活动正式开启时的集中响应；T+17 说明传播效果并不局限于首日，后续联动、争议与讨论会再次激活二创。</p>
+        <figure class="chart"><img src="../assets/img/charts/timeline.png" alt="T-30 至 T+60 的玩家二创样本投稿量" loading="lazy" /><figcaption>T-30 至 T+60 的玩家二创样本投稿量</figcaption></figure>
+        <p>各阶段持续天数不同，直接比较视频总数并不公平，因此用视频数除以阶段天数得到日均投稿密度：周年直播日约 2.0 条 / 阶段日，活动开启期约 1.73 条，直播后预热约 1.44 条，均高于活动后扩散期。官方在直播、预告和版本开启等节点集中发布信息时，玩家会更快获得素材与话题，短时间内发布更多二创。</p>
+        <figure class="chart"><img src="../assets/img/charts/density.png" alt="各阶段的样本内日均投稿密度" loading="lazy" /><figcaption>各阶段的样本内日均投稿密度</figcaption></figure>
+      </section>
+
+      <section class="block">
+        <h2>内容类型与流量分布</h2>
+        <p>按标题关键词分类后进一步合并为视听创作、娱乐整活、信息型内容与其他二创。类型结构在阶段之间明显变化：周年活动周期不仅影响二创数量，也影响玩家在不同阶段选择什么样的创作内容。</p>
+        <figure class="chart"><img src="../assets/img/charts/types.png" alt="各活动阶段玩家二创类型构成" loading="lazy" /><figcaption>各活动阶段玩家二创类型构成</figcaption></figure>
+        <p>二创播放量差异很大，少数视频上百万，也有视频只有几千。为避免极端值主导判断，把播放量转换为 log(播放量 + 1) 后再比较：大多数样本集中在一个相对稳定的区间，但仍存在少量特别高或特别低的视频，因此用对数处理与箱线图呈现各阶段的典型播放水平。</p>
+        <figure class="chart"><img src="../assets/img/charts/logdist.png" alt="玩家二创播放量的对数分布" loading="lazy" /><figcaption>玩家二创播放量的对数分布</figcaption></figure>
+        <figure class="chart"><img src="../assets/img/charts/box.png" alt="不同活动阶段的播放量分布" loading="lazy" /><figcaption>不同活动阶段的播放量分布</figcaption></figure>
+      </section>
+
+      <section class="block">
+        <h2>互动表现</h2>
+        <p>清洗后的样本中有 193 条成功匹配详情数据，可计算真实互动率（弹幕、评论、点赞、投币、收藏、分享之和 ÷ 播放量）。活动前、活动后扩散期与非活动期的互动率相对较高，而周年直播日并非最高。</p>
+        <p>这说明播放量和互动率并不完全同步：官方节点可能带来更大的观看规模，但不一定带来更高比例的深度互动；一些非强活动节点里的垂直二创，反而因为受众更集中而互动率更高。</p>
+        <figure class="chart"><img src="../assets/img/charts/engagement.png" alt="补充详情子样本中的真实互动率中位数" loading="lazy" /><figcaption>补充详情子样本中的真实互动率中位数</figcaption></figure>
+      </section>
+
+      <section class="block">
+        <h2>回归结果</h2>
+        <p>回归采用 OLS，因变量为 log(播放量 + 1)，并使用 HC3 稳健标准误，控制内容类型、是否周末、标题是否含周年关键词以及视频积累时长。</p>
         <ul>
-          <li>23,793 条原始记录 → 308 条核心二创样本，切分七个活动阶段。</li>
-          <li>OLS 回归（log 播放量 + 1、HC3 稳健标准误）：直播后预热期播放量估计 <strong>+180.3%</strong>。</li>
-          <li>控制内容类型后，阶段差异依然显著；互动率与播放量的关系弱于预期。</li>
+          <li>整体活动窗口（T-30 至 T+60）：播放量估计高 <strong>43.2%</strong>，p 值为 <strong>0.078</strong>，95% 置信区间跨过 0，只能作为弱正向证据。</li>
+          <li>直播后预热阶段：相对非活动期估计提高 <strong>180.3%</strong>，是各阶段中最明确的正向关联。</li>
+          <li>周年直播日：估计值也较高，但样本量只有 10 条，置信区间较宽，需谨慎解释。</li>
+          <li>活动进行期与活动后扩散期：没有明显正向关联——投稿变多，并不意味着每条视频的播放量都会提高。</li>
+        </ul>
+        <figure class="chart"><img src="../assets/img/charts/coef.png" alt="活动阶段回归系数及 95% 置信区间" loading="lazy" /><figcaption>活动阶段回归系数及 95% 置信区间</figcaption></figure>
+        <figure class="chart"><img src="../assets/img/charts/scatter.png" alt="距活动开启日与播放量散点图" loading="lazy" /><figcaption>距活动开启日与播放量散点图</figcaption></figure>
+        <p>散点图显示，随着时间远离活动节点，播放量整体有下降趋势，但分布相当分散。同一相对日期内不同视频的播放量差异仍然很大，说明活动时间只能解释一部分变化，视频类型、创作者粉丝基础、标题表达与平台推荐机制同样影响最终播放。</p>
+      </section>
+
+      <section class="block">
+        <h2>三条传播路径</h2>
+        <p><strong>路径一 · 直播触发 → 联动解读 → 预热放大。</strong>2026 年周年直播后，围绕「小马宝莉联动」的解释视频很快出现，播放量接近 90 万。这类内容不是搬运官方信息，而是把直播中的联动信息转化为「为什么重要、该怎么看」的解释。</p>
+        <p><strong>路径二 · 活动进行 → 玩法 / 卡池信息 → 集中讨论。</strong>T+17 附近出现怪猎联动二期、卡池建议与舆论拆解等内容，评论量普遍高于其他阶段。玩家关注点从「看到了什么」转向「如何理解、是否抽取、如何评价」。</p>
+        <p><strong>路径三 · 周年情绪 → 同人创作 → 长尾扩散。</strong>手书、动画与角色向作品体现情绪沉淀与同人文化表达。2023 年四周年的群像手书《silk-群星的孩子》，以及 2022 年活动后扩散期的同人动画《MUDROCK 泥岩》，都说明活动结束后仍会出现互动率较高的文化长尾。</p>
+        <h2 style="margin-top: 26px">代表作品</h2>
+        <p>下表作品均来自非官方账号，标题明确包含「明日方舟 / 方舟」，用于说明统计结果如何落到现实作品上，不代表平台全部二创。</p>
+        <table class="data-table works-table">
+          <thead><tr><th>阶段</th><th>作品</th><th>作者</th><th>播放</th><th>评论</th><th>类型</th></tr></thead>
+          <tbody><tr><td>直播后预热</td><td class="w">2026 年最伟大的联动！明日方舟 x 小马宝莉！这次真神了！</td><td>-CokeCoffee-</td><td class="n">88.6 万</td><td class="n">3,741</td><td>其他二创</td></tr><tr><td>直播后预热</td><td class="w">以防你不知道这次明日方舟联动的含金量，请务必看这条视频</td><td>湾湾江</td><td class="n">87.1 万</td><td class="n">2,606</td><td>其他二创</td></tr><tr><td>直播后预热</td><td class="w">【莱茵生命】群像手书：《silk-群星的孩子》明日方舟四周年快乐</td><td>松尾工尼</td><td class="n">18.4 万</td><td class="n">469</td><td>手书 / 动画</td></tr><tr><td>活动前</td><td class="w">【明日方舟 × 女神异闻录 3 Reload】SideStory「月相人生」</td><td>幻彩 Mcolor</td><td class="n">31.1 万</td><td class="n">882</td><td>混剪 / PV 再创作</td></tr><tr><td>活动进行期</td><td class="w">【明日方舟】怪猎联动六一上线，六分钟速览……</td><td>爱画画的暮雨</td><td class="n">25.3 万</td><td class="n">4,080</td><td>抽卡 / 寻访</td></tr><tr><td>活动进行期</td><td class="w">怪猎复活！夜刀复刻！2 期联动池突袭！还能攒多少？</td><td>北夏咯咯</td><td class="n">23.8 万</td><td class="n">4,565</td><td>其他二创</td></tr><tr><td>活动进行期</td><td class="w">鹰角巧施连环计 玩家误上断头台……</td><td>澈澈 Fault</td><td class="n">21.5 万</td><td class="n">3,121</td><td>其他二创</td></tr><tr><td>活动进行期</td><td class="w">【明日方舟】怪猎联动二期来了！限定异格角色为梓兰和空爆？！</td><td>白樱 iridescent</td><td class="n">17.0 万</td><td class="n">5,722</td><td>抽卡 / 寻访</td></tr><tr><td>活动进行期</td><td class="w">【明日方舟】原创同人桌游《尘封梦域》宣传 PV</td><td>伊流不是笋 1628</td><td class="n">14.4 万</td><td class="n">786</td><td>混剪 / PV 再创作</td></tr><tr><td>活动后扩散期</td><td class="w">【明日方舟 / 同人动画】MUDROCK 泥岩</td><td>_i211</td><td class="n">37.6 万</td><td class="n">272</td><td>手书 / 动画</td></tr></tbody>
+        </table>
+      </section>
+
+      <section class="block">
+        <h2>应用建议</h2>
+        <p><strong>对活动运营方：</strong>把周年直播后的 3—7 天作为二创承接窗口，及时提供立绘、音乐、设定摘要与可引用素材；复盘时除官方 PV 播放量，还应加入阶段日均二创数、类型覆盖、代表作品互动与长尾作品；对可能引发争议或影响抽卡决策的信息，提前准备清晰说明。</p>
+        <p><strong>对二创作者：</strong>直播后预热期适合快速解读、联动背景与观点表达；活动进行期更适合攻略、抽卡建议与体验复盘。高播放与高互动并不一致，追求社群深度时，手书、动画与角色叙事更容易获得高互动率；标题中明确写出核心 IP 词，既利于搜索可见性，也便于后续复盘识别。</p>
+      </section>
+
+      <section class="block">
+        <h2>局限</h2>
+        <ul>
+          <li>搜索结果不是全量投稿，受关键词、平台排序、采集时间与推荐机制影响。</li>
+          <li>播放量是采集时点的累计值，不是统一的发布后 7 天或 30 天流量，只能用积累时长近似控制。</li>
+          <li>高精度相关性规则会漏掉标题未写「方舟」的相关作品，122 条排除项可进一步人工复核。</li>
+          <li>详情数据只覆盖 193 条，互动率相关结论作为补充发现。</li>
+          <li>本研究是观察性关联分析，只能说明活动阶段与播放表现存在关系，不能直接证明因果。</li>
         </ul>
       </section>
 
       <section class="block">
-        <h2>图表</h2>
-        <div class="charts"><figure class="chart"><img src="../assets/img/charts/funnel.png" alt="样本筛选：23,793 条原始记录 → 436 条 → 308 条核心二创" loading="lazy" /><figcaption>样本筛选：23,793 条原始记录 → 436 条 → 308 条核心二创</figcaption></figure><figure class="chart"><img src="../assets/img/charts/timeline.png" alt="七个活动阶段的划分与时间轴，以直播日 T0 为基准" loading="lazy" /><figcaption>七个活动阶段的划分与时间轴，以直播日 T0 为基准</figcaption></figure><figure class="chart"><img src="../assets/img/charts/density.png" alt="各阶段的发布密度：预热期与活动期明显更集中" loading="lazy" /><figcaption>各阶段的发布密度：预热期与活动期明显更集中</figcaption></figure><figure class="chart"><img src="../assets/img/charts/years.png" alt="样本作品的发布年份分布" loading="lazy" /><figcaption>样本作品的发布年份分布</figcaption></figure><figure class="chart"><img src="../assets/img/charts/types.png" alt="二创内容类型构成：混剪、手书、攻略、抽卡分析等" loading="lazy" /><figcaption>二创内容类型构成：混剪、手书、攻略、抽卡分析等</figcaption></figure><figure class="chart"><img src="../assets/img/charts/logdist.png" alt="播放量取对数后的分布，接近正态，适合做 OLS" loading="lazy" /><figcaption>播放量取对数后的分布，接近正态，适合做 OLS</figcaption></figure><figure class="chart"><img src="../assets/img/charts/scatter.png" alt="活动阶段与播放量的散点关系" loading="lazy" /><figcaption>活动阶段与播放量的散点关系</figcaption></figure><figure class="chart"><img src="../assets/img/charts/box.png" alt="各阶段播放量的箱线对比，看中位数与离散度" loading="lazy" /><figcaption>各阶段播放量的箱线对比，看中位数与离散度</figcaption></figure><figure class="chart"><img src="../assets/img/charts/coef.png" alt="OLS 回归系数（log 播放量 + 1、HC3 稳健标准误）" loading="lazy" /><figcaption>OLS 回归系数（log 播放量 + 1、HC3 稳健标准误）</figcaption></figure><figure class="chart"><img src="../assets/img/charts/engagement.png" alt="各阶段互动率对比" loading="lazy" /><figcaption>各阶段互动率对比</figcaption></figure></div>
+        <h2>结论</h2>
+        <p>结论不是「周年活动在所有阶段都会显著提高二创流量」，而是：周年直播与直播后预热更容易形成短期流量触发；活动进行期投稿数量更多，但单条播放量未必更高；活动后仍可能通过手书、动画与角色向作品形成文化长尾。</p>
+        <p>周年传播更适合理解为一个阶段化过程：官方先集中释放信息，玩家随后解释、讨论与再创作，活动进行期形成更多类型的内容供给，部分作品在活动后继续扩散。</p>
+        <p><a href="projects.html">← 返回项目列表</a></p>
       </section>
       <section class="block">
         <h2>返回</h2>
