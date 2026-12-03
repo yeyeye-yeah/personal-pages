@@ -449,6 +449,7 @@
         return '<div' + (group ? ' class="row-group"' : "") + "><dt" + (big ? ' class="dt-strong"' : "") + ">" + r[0] + "</dt><dd>" + r[1] + "</dd></div>";
       }).join("") +
       "</dl>" +
+      '<a class="sheet-link" href="pages/' + piece.slot.slug + '.html">查看详情 →</a>';
       '';
 
     const btn = sheet.querySelector(".sheet-close");
