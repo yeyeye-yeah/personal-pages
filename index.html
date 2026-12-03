@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-base="">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f4f2ea" />
+    <meta name="description" content="叶吴承 — 一张像素棋盘上的六个板块。拖动棋子推倒它，镜头推近看内容。" />
+    <meta name="keywords" content="叶吴承, 个人网站, 作品集, 摄影, 武汉大学" />
+    <meta name="author" content="叶吴承" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="叶吴承 — 棋盘" />
+    <meta property="og:description" content="六枚像素棋子，六个板块。推倒看内容。" />
+
+    <title>叶吴承 — 棋盘</title>
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/chess.css" />
+  </head>
+
+  <body class="chess-page">
+    <a class="skip" href="#board">跳到主要内容</a>
+
+    <main class="room" id="room">
+      <header class="chess-top">
+        <a class="chess-brand" href="index.html">叶吴承 <em>个人网站</em></a>
+      </header>
+
+      <div class="room-main">
+        <div class="stage" id="stage">
+          <canvas id="gl" aria-label="六枚棋子的 3D 棋盘"></canvas>
+          <div class="labels" id="labels" aria-hidden="true"></div>
+        </div>
+
+        <nav class="mobile-legend" id="mobileLegend" aria-label="板块图例">
+          <button type="button" data-slot="1"><b>01</b>基本信息</button>
+          <button type="button" data-slot="2"><b>02</b>实习经验</button>
+          <button type="button" data-slot="3"><b>03</b>校内任职</button>
+          <button type="button" data-slot="4"><b>04</b>项目经历</button>
+          <button type="button" data-slot="5"><b>05</b>技能与荣誉</button>
+          <button type="button" data-slot="6"><b>06</b>摄影辑录</button>
+        </nav>
+      </div>
+
+      <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+      <aside class="sheet" id="sheet" aria-hidden="true" aria-live="polite"></aside>
+    </main>
+    
+
+    <!-- ================= 内容模板 ================= -->
+    <script src="assets/js/vendor/three.min.js"></script>
+    <script src="assets/models/chess-data.js"></script>
+    <script src="assets/js/chess3d.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/cursor.js"></script>
+    <script src="assets/js/fx.js"></script>
+  </body>
+</html>
+
+
+

@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-base="../">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f2ea" />
+    <meta name="description" content="叶吴承的彩色摄影：水、花、动物与夜里的建筑，10 张。" />
+    <meta name="author" content="叶吴承" />
+
+    <title>彩色 — 叶吴承</title>
+
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/gallery.css" />
+    <link rel="stylesheet" href="../assets/css/color.css" />
+  </head>
+
+  <body data-title="彩色">
+    <a class="skip" href="#cwHead">跳到主要内容</a>
+
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+    <header class="topbar" id="topbar">
+      <div class="wrap topbar-inner">
+        <a class="mark" href="../index.html">
+          <span class="mark-zh" data-bind="person.name">叶吴承</span>
+          <span class="mark-en" data-bind="person.latin">YE WUCHENG</span>
+        </a>
+        <nav class="menu" id="menu" aria-label="主导航"><ul id="navList"></ul></nav>
+        <div class="topbar-side">
+          <span class="topbar-meta" id="topbarMeta">Index</span>
+          <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="cw-head" id="cwHead">
+        <div class="wrap">
+          <div class="cw-top">
+            <p class="cw-kicker">Color Works / 彩色</p>
+            <p class="cw-count" id="cwCount">Frames</p>
+          </div>
+
+          <h1 class="cw-title">彩色</h1>
+          <p class="cw-lead" id="cwLead"></p>
+
+          <nav class="album-switch" aria-label="摄影系列">
+            <a href="index.html">黑白之梦<span>50</span></a>
+            <a class="on" href="color.html" aria-current="page">彩色<span>10</span></a>
+          </nav>
+        </div>
+      </section>
+
+      <div class="cw-bar">
+        <div class="wrap">
+          <nav class="cw-toc" id="cwToc" aria-label="作品索引"></nav>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="essay" id="essay"></div>
+
+        <div class="cw-foot">
+          <a class="cw-back" href="index.html">← 黑白之梦</a>
+          <a class="cw-back" href="../index.html">回首页</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <p class="foot-left">
+          <span data-bind="person.name">叶吴承</span>
+          <span class="foot-sep" aria-hidden="true">/</span>
+          <span data-bind="person.latin">YE WUCHENG</span>
+          <span class="foot-sep" aria-hidden="true">/</span>
+          <span id="footYear">2026</span>
+        </p>
+        <p class="foot-mid">Color Works · 全部为个人拍摄</p>
+        <a class="foot-top" href="../index.html">回首页 ↑</a>
+      </div>
+    </footer>
+
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="照片查看" hidden>
+      <div class="lb-top">
+        <span id="lbCounter">00 / 00</span>
+        <button class="lb-close" id="lbClose" type="button" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div class="lb-stage">
+        <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <img class="lb-img" id="lbImg" alt="" />
+        <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+      <div class="lb-foot">
+        <p class="lb-caption" id="lbTitle"></p>
+        <p class="lb-series" id="lbSeries"></p>
+      </div>
+    </div>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/colors.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/color.js"></script>
+      <script src="../assets/js/cursor.js"></script>
+  </body>
+</html>
+
+
+
