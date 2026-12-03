@@ -1,0 +1,489 @@
+/* ============================================================
+   摄影页样式（依赖 style.css 的设计变量）
+   ============================================================ */
+
+/* ---------- 页头 ---------- */
+.gal-head {
+  padding-top: calc(var(--bar-h) + clamp(48px, 9vh, 96px));
+  padding-bottom: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--line);
+}
+
+.gal-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.gal-kicker {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.gal-count {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+}
+
+.gal-title {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 9vw, 6.4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+.gal-lead {
+  margin-top: 20px;
+  max-width: 56ch;
+  font-size: 0.98rem;
+  line-height: 1.95;
+  color: var(--ink-2);
+}
+
+.gal-album {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* 摄影二级切换：黑白 / 彩色 */
+.album-switch {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(16px, 2.6vw, 30px);
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+.album-switch a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 0.86rem;
+  color: var(--ink-3);
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+.album-switch a span {
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  transition: color 0.25s;
+}
+.album-switch a:hover {
+  color: var(--ink);
+}
+.album-switch a.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.album-switch a.on span {
+  color: var(--c1);
+}
+.gal-album a {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+.gal-album a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* 系列索引：编号 + 名称 + 张数 */
+.series-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: clamp(30px, 5vw, 48px);
+  border-top: 1px solid var(--line);
+}
+
+.series-item {
+  padding: 16px 18px 16px 0;
+  border-right: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.series-item:last-child {
+  border-right: 0;
+}
+
+.series-item dt {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+.series-item dt em {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+.series-item dd {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  line-height: 1.7;
+}
+.series-item .num {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--mark);
+  margin-right: 2px;
+}
+
+/* ---------- 筛选 ---------- */
+.gal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-soft);
+  position: sticky;
+  top: var(--bar-h);
+  z-index: 60;
+  background: var(--paper);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.tab {
+  position: relative;
+  padding: 4px 0;
+  font-size: 0.86rem;
+  color: var(--ink-3);
+  transition: color 0.22s;
+}
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+.tab:hover {
+  color: var(--ink);
+}
+.tab.on {
+  color: var(--ink);
+}
+.tab.on::after {
+  transform: scaleX(1);
+}
+.tab .n {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  margin-left: 6px;
+  vertical-align: super;
+}
+
+.gal-note {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- 瀑布流 ---------- */
+.gal-grid {
+  columns: 3;
+  column-gap: clamp(10px, 1.4vw, 18px);
+  padding-block: clamp(20px, 3vw, 32px) clamp(48px, 7vw, 84px);
+}
+
+.shot {
+  break-inside: avoid;
+  margin-bottom: clamp(10px, 1.4vw, 18px);
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--paper-2);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.7s var(--ease);
+}
+
+.shot:hover img {
+  transform: scale(1.02);
+}
+
+.shot-meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 26px 12px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-soft);
+  pointer-events: none;
+}
+.shot:hover .shot-meta,
+.shot:focus-visible .shot-meta {
+  opacity: 1;
+}
+
+.shot-title {
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+.shot-no {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+/* 彩色系列在黑白基调里留一个标记 */
+.shot.is-color::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mark);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- 灯箱 ---------- */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: rgba(10, 10, 8, 0.97);
+  color: #f3f2ee;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-soft);
+}
+.lb.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px clamp(14px, 3vw, 30px);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 242, 238, 0.6);
+}
+
+.lb-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(243, 242, 238, 0.28);
+  color: #f3f2ee;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.lb-close:hover {
+  background: rgba(243, 242, 238, 0.1);
+  border-color: rgba(243, 242, 238, 0.6);
+}
+.lb-close svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.lb-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0 clamp(10px, 4vw, 70px);
+  overflow: hidden;
+}
+
+.lb-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+}
+
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(243, 242, 238, 0.25);
+  color: #f3f2ee;
+  background: rgba(10, 10, 8, 0.4);
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.lb-nav:hover {
+  background: rgba(243, 242, 238, 0.14);
+  border-color: rgba(243, 242, 238, 0.6);
+}
+.lb-nav svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lb-prev {
+  left: clamp(6px, 2vw, 22px);
+}
+.lb-next {
+  right: clamp(6px, 2vw, 22px);
+}
+
+.lb-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px clamp(14px, 3vw, 30px) 18px;
+  flex-wrap: wrap;
+}
+.lb-caption {
+  font-family: var(--serif);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+.lb-series {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(243, 242, 238, 0.55);
+}
+
+/* ---------- 页脚返回 ---------- */
+.gal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s, color 0.25s;
+}
+.gal-back:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1000px) {
+  .gal-grid {
+    columns: 2;
+  }
+  .series-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .gal-title {
+    font-size: clamp(2.2rem, 15vw, 3.4rem);
+  }
+  .series-index {
+    grid-template-columns: 1fr;
+  }
+  .series-item {
+    padding-right: 0;
+  }
+  .gal-grid {
+    columns: 2;
+    column-gap: 8px;
+  }
+  .shot {
+    margin-bottom: 8px;
+  }
+  .shot-meta {
+    opacity: 1;
+    padding: 18px 8px 7px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.62), transparent);
+  }
+  .shot-title {
+    font-size: 0.72rem;
+  }
+  .shot-no {
+    display: none;
+  }
+  .gal-bar {
+    position: static;
+  }
+  .lb-nav {
+    width: 36px;
+    height: 36px;
+  }
+  .lb-title,
+  .lb-series {
+    font-size: 0.58rem;
+  }
+}
