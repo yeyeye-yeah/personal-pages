@@ -1,7 +1,7 @@
 ﻿/* ============================================================
    3D 棋盘（three.js）— 亮色 / 黑白棋盘 / 米白棋子
    - 无限棋盘：地面按世界坐标铺格子，拖动平移
-   - 六枚棋子成组复用，随视角平移到最近的一圈，永远有新的出现
+   - 多枚棋子成组复用，随视角平移到最近的一圈，永远有新的出现
    - 光扫到哪里，哪里的棋子才浮现
    - 点棋子：倒下，镜头飞过去，倒下的棋子留在数据面板左侧
    ============================================================ */
@@ -22,7 +22,7 @@
   const scrim = document.getElementById("scrim");
   const legend = document.getElementById("mobileLegend");
 
-  /* ---------- 六个板块（中心 3×3） ---------- */
+  /* ---------- 七个板块（中心 3×3） ---------- */
   const SLOTS = [
     { id: 1, key: "king", col: 4, rank: 4, en: "PROFILE", zh: "基本信息", tpl: "tpl-01", slug: "profile" },
     { id: 2, key: "knight", col: 3, rank: 3, en: "INTERNSHIP", zh: "实习经验", tpl: "tpl-02", slug: "internship" },
@@ -30,6 +30,7 @@
     { id: 4, key: "rook", col: 3, rank: 5, en: "PROJECTS", zh: "项目经历", tpl: "tpl-04", slug: "projects" },
     { id: 5, key: "queen", col: 5, rank: 5, en: "SKILLS", zh: "技能与荣誉", tpl: "tpl-05", slug: "skills" },
     { id: 6, key: "pawn", col: 4, rank: 6, en: "PHOTO", zh: "摄影辑录", tpl: "tpl-06", slug: "photo" },
+    { id: 7, key: "pawn", col: 6, rank: 4, en: "GAMES", zh: "游戏经历", tpl: "tpl-07", slug: "games" },
   ];
 
   /* 平铺周期与范围：拖到哪，最近一圈的组都会被复用 */
@@ -427,6 +428,13 @@
       rows: [
         ["黑白之梦", "50 张 · 五个篇章"],
         ["彩色", "10 张"],
+      ],
+    },
+    games: {
+      rows: [
+        ["总量", "23 款 / 系列，五个分组"],
+        ["长期在玩", "明日方舟（2000+ 天全勤）、三角洲行动、炉石传说"],
+        ["沉淀", "彩虹六号 1000+ 小时、泰拉瑞亚本体 300+ 小时"],
       ],
     },
   };

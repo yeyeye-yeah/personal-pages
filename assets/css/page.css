@@ -602,3 +602,28 @@ h1, h2, .kicker, .when, .where, .work-kicker, .work-title,
 @media (max-width: 720px) {
   .data-table { display: block; overflow-x: auto; white-space: nowrap; }
 }
+
+
+/* 游戏经历：表格比正文栏宽，居中溢出 */
+.game-table {
+  font-size: 0.82rem;
+  width: min(1080px, calc(100vw - 4rem));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.game-table th { white-space: nowrap; }
+.game-table td { padding: 11px 12px 11px 0; }
+.game-table td.n { white-space: nowrap; }
+.game-table th:nth-child(1), .game-table td:nth-child(1) { width: 15%; }
+.game-table th:nth-child(2), .game-table td:nth-child(2) { width: 17%; }
+.game-table th:nth-child(3), .game-table td:nth-child(3) { width: 19%; }
+.game-table th:nth-child(4), .game-table td:nth-child(4) { width: 11%; }
+h2 .count {
+  font-family: var(--px-font);
+  font-size: 0.44rem;
+  color: var(--ink-3);
+  letter-spacing: 0.06em;
+}
+@media (max-width: 720px) {
+  .game-table { width: 100%; margin-left: 0; transform: none; font-size: 0.78rem; }
+}
