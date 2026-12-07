@@ -30,7 +30,7 @@
     { id: 4, key: "rook", col: 3, rank: 5, en: "PROJECTS", zh: "项目经历", tpl: "tpl-04", slug: "projects" },
     { id: 5, key: "queen", col: 5, rank: 5, en: "SKILLS", zh: "技能与荣誉", tpl: "tpl-05", slug: "skills" },
     { id: 6, key: "pawn", col: 4, rank: 6, en: "PHOTO", zh: "摄影辑录", tpl: "tpl-06", slug: "photo" },
-    { id: 7, key: "knight", col: 2, rank: 2, rotY: 0.9, en: "GAMES", zh: "游戏经历", tpl: "tpl-07", slug: "games" },
+    { id: 7, key: "knight", col: 5, rank: 4, rotY: 0.9, en: "GAMES", zh: "游戏经历", tpl: "tpl-07", slug: "games" },
   ];
 
   /* 平铺周期与范围：拖到哪，最近一圈的组都会被复用 */
@@ -49,7 +49,7 @@
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 400);
 
   const CAM_AZ = Math.PI / 4;
-  const CAM_EL = (38 * Math.PI) / 180;
+  const CAM_EL = (46 * Math.PI) / 180;
   const CAM_DIR = new THREE.Vector3(
     Math.cos(CAM_EL) * Math.sin(CAM_AZ),
     Math.sin(CAM_EL),
@@ -65,7 +65,7 @@
   function homeCameraFor(aspect, out) {
     const fov = (camera.fov * Math.PI) / 180;
     const hfov = 2 * Math.atan(Math.tan(fov / 2) * aspect);
-    const needWidth = aspect < 1 ? 8.2 : 7.6;
+    const needWidth = aspect < 1 ? 9.6 : 9.0;
     const dist = Math.max(8, needWidth / 2 / Math.tan(hfov / 2));
     out.copy(CAM_DIR).multiplyScalar(dist);
     return dist;
