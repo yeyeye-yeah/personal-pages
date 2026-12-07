@@ -30,7 +30,7 @@
     { id: 4, key: "rook", col: 3, rank: 5, en: "PROJECTS", zh: "项目经历", tpl: "tpl-04", slug: "projects" },
     { id: 5, key: "queen", col: 5, rank: 5, en: "SKILLS", zh: "技能与荣誉", tpl: "tpl-05", slug: "skills" },
     { id: 6, key: "pawn", col: 4, rank: 6, en: "PHOTO", zh: "摄影辑录", tpl: "tpl-06", slug: "photo" },
-    { id: 7, key: "dragon", col: 1, rank: 4, rotY: -0.5, en: "GAMES", zh: "游戏经历", tpl: "tpl-07", slug: "games" },
+    { id: 7, key: "dragon", col: 7, rank: 4, rotY: 0.85, en: "GAMES", zh: "游戏经历", tpl: "tpl-07", slug: "games" },
   ];
 
   /* 平铺周期与范围：拖到哪，最近一圈的组都会被复用 */
